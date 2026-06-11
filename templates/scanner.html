@@ -45,7 +45,7 @@
         </h2>
 
         <p class="scanner-text">
-            Position the QR code inside the frame. The item will open automatically after scanning.
+            Position the QR code inside the frame.
         </p>
 
         <div id="reader"></div>
@@ -55,6 +55,8 @@
 </div>
 
 <script>
+
+let html5QrCode = new Html5Qrcode("reader");
 
 function onScanSuccess(decodedText) {
 
@@ -68,44 +70,43 @@ function onScanSuccess(decodedText) {
 
 }
 
-const html5QrCode = new Html5Qrcode("reader");
-
 Html5Qrcode.getCameras()
 .then(devices => {
 
-    if (devices && devices.length) {
-
-        let backCamera =
-            devices.find(device =>
-                device.label.toLowerCase().includes("back")
-            );
-
-        let cameraId =
-            backCamera
-            ? backCamera.id
-            : devices[0].id;
-
-        html5QrCode.start(
-            cameraId,
-            {
-                fps: 10,
-                qrbox: {
-                    width: 250,
-                    height: 250
-                }
-            },
-            onScanSuccess
-        );
-
+    if (!devices.length) {
+        throw new Error("No camera found");
     }
 
-})
-.catch(err => {
+    let backCamera =
+        devices.find(camera =>
+            camera.label.toLowerCase().includes("back")
+        );
 
-    console.error(err);
+    let cameraId =
+        backCamera
+        ? backCamera.id
+        : devices[0].id;
+
+    return html5QrCode.start(
+        cameraId,
+        {
+            fps: 10,
+            qrbox: {
+                width: 250,
+                height: 250
+            },
+            aspectRatio: 1
+        },
+        onScanSuccess
+    );
+
+})
+.catch(error => {
 
     document.getElementById("reader").innerHTML =
-        "<p style='padding:20px'>Unable to access camera.</p>";
+        "<p style='padding:20px;color:white'>Camera access failed.</p>";
+
+    console.error(error);
 
 });
 
