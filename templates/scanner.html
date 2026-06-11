@@ -1,5 +1,5 @@
+```html
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
@@ -7,76 +7,110 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scan QR Code</title>
 
+    <script src="https://unpkg.com/html5-qrcode"></script>
 
-<script src="https://unpkg.com/html5-qrcode"></script>
-
-<link rel="icon" href="{{ url_for('static', filename='logo.avif') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-
+    <link rel="icon" href="{{ url_for('static', filename='logo.avif') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
 <div class="container">
 
+    <header class="header">
 
-<header class="header">
+        <img src="{{ url_for('static', filename='logo.avif') }}"
+             class="logo"
+             alt="Aster">
 
-    <img src="{{ url_for('static', filename='logo.avif') }}"
-         class="logo"
-         alt="Aster">
+        <div class="brand">
+            <h1>Aster Stock Scanner</h1>
+            <p>Inventory Lookup System</p>
+        </div>
 
-    <div class="brand">
-        <h1>Aster Stock Scanner</h1>
-        <p>Inventory Lookup System</p>
+    </header>
+
+    <a href="/" class="back-link">
+        ← Back to Search
+    </a>
+
+    <div class="scanner-card">
+
+        <div class="section-title">
+            <span>QR Scanner</span>
+        </div>
+
+        <h2 class="scanner-title">
+            Scan Item QR Code
+        </h2>
+
+        <p class="scanner-text">
+            Position the QR code inside the frame. The item will open automatically after scanning.
+        </p>
+
+        <div id="reader"></div>
+
     </div>
-
-</header>
-
-<a href="/" class="back-link">
-    ← Back to Search
-</a>
-
-<div class="scanner-card">
-
-    <div class="section-title">
-        <span>QR Scanner</span>
-    </div>
-
-    <h2 class="scanner-title">
-        Scan Item QR Code
-    </h2>
-
-    <p class="scanner-text">
-        Position the QR code inside the frame. The item will open automatically after scanning.
-    </p>
-
-    <div id="reader"></div>
-
-</div>
-
 
 </div>
 
 <script>
 
 function onScanSuccess(decodedText) {
-    window.location.href =
-        "/item/" + encodeURIComponent(decodedText);
+
+    html5QrCode.stop()
+    .then(() => {
+
+        window.location.href =
+            "/item/" + encodeURIComponent(decodedText);
+
+    });
+
 }
 
-let scanner = new Html5QrcodeScanner(
-    "reader",
-    {
-        fps: 10,
-        qrbox: 260
-    }
-);
+const html5QrCode = new Html5Qrcode("reader");
 
-scanner.render(onScanSuccess);
+Html5Qrcode.getCameras()
+.then(devices => {
+
+    if (devices && devices.length) {
+
+        let backCamera =
+            devices.find(device =>
+                device.label.toLowerCase().includes("back")
+            );
+
+        let cameraId =
+            backCamera
+            ? backCamera.id
+            : devices[0].id;
+
+        html5QrCode.start(
+            cameraId,
+            {
+                fps: 10,
+                qrbox: {
+                    width: 250,
+                    height: 250
+                }
+            },
+            onScanSuccess
+        );
+
+    }
+
+})
+.catch(err => {
+
+    console.error(err);
+
+    document.getElementById("reader").innerHTML =
+        "<p style='padding:20px'>Unable to access camera.</p>";
+
+});
 
 </script>
 
 </body>
 </html>
+
