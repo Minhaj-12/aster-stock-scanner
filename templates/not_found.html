@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Not Found</title>
+
+
+<link rel="icon" href="{{ url_for('static', filename='logo.avif') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<header class="header">
+
+    <img src="{{ url_for('static', filename='logo.avif') }}"
+         class="logo">
+
+    <div class="brand">
+        <h1>Aster Stock Scanner</h1>
+        <p>Inventory Lookup System</p>
+    </div>
+
+</header>
+
+<div class="card not-found">
+
+    <div class="error-icon">❌</div>
+
+    <h2>Item Not Found</h2>
+
+    <p>
+        Item <strong>{{ item_number }}</strong>
+        does not exist in inventory.
+    </p>
+
+    <a href="/" class="back-btn">
+        Return to Search
+    </a>
+
+</div>
+
+
+</div>
+
+</body>
+</html>

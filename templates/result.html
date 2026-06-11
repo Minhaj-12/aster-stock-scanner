@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item_number }}</title>
+
+
+<link rel="icon" href="{{ url_for('static', filename='logo.avif') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<header class="header">
+
+    <img src="{{ url_for('static', filename='logo.avif') }}"
+         class="logo">
+
+    <div class="brand">
+        <h1>Aster Stock Scanner</h1>
+        <p>Inventory Lookup System</p>
+    </div>
+
+</header>
+
+<div class="card">
+
+    <a href="/" class="back-btn">
+        Back to Search
+    </a>
+
+    <div class="status">
+        {{ stock_status }}
+    </div>
+
+    <div class="stock-number">
+        {{ total_qty }}
+    </div>
+
+    <div class="stock-label">
+        Total Stock Available
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-box">
+            <h3>Item Number</h3>
+            <p>{{ item_number }}</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Last Updated</h3>
+            <p>{{ last_updated }}</p>
+        </div>
+
+    </div>
+
+    <div class="info-box">
+        <h3>Description</h3>
+        <p>{{ description }}</p>
+    </div>
+
+    <h3 class="table-title">
+        Lot Details
+    </h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Lot Number</th>
+                <th>Quantity</th>
+                <th>Expiry Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for lot in lots %}
+            <tr>
+                <td>{{ lot.lot }}</td>
+                <td>{{ lot.qty }}</td>
+                <td>{{ lot.expiry }}</td>
+            </tr>
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aster Stock Scanner</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='logo.avif') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+
+    <img src="{{ url_for('static', filename='logo.avif') }}"
+         class="logo">
+
+    <div class="brand-right">
+        <h1>Aster Stock Scanner</h1>
+        <p>Inventory Lookup System</p>
+    </div>
+
+</header>
+
+    <div class="card">
+
+        <h2>Search Inventory</h2>
+
+        <form action="/search">
+
+            <input
+                type="text"
+                name="item"
+                placeholder="Enter or Scan Item Number"
+                required>
+
+            <button type="submit">
+                Search Item
+            </button>
+
+        </form>
+
+        <div class="divider"></div>
+
+        <a href="/scanner" class="scanner-btn">
+            📷 Scan QR Code
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
