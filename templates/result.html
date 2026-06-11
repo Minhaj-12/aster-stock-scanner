@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,70 +31,81 @@
 
 </header>
 
-<div class="card">
+<a href="/" class="back-link">
+    ← Back to Search
+</a>
 
-    <a href="/" class="back-btn">
-        Back to Search
-    </a>
+<div class="result-layout">
 
-    <div class="status">
-        {{ stock_status }}
-    </div>
+    <div class="stat-card">
 
-    <div class="stock-number">
-        {{ total_qty }}
-    </div>
+        <span class="stat-label">
+            Stock Available
+        </span>
 
-    <div class="stock-label">
-        Total Stock Available
-    </div>
-
-    <div class="info-grid">
-
-        <div class="info-box">
-            <h3>Item Number</h3>
-            <p>{{ item_number }}</p>
+        <div class="stat-number">
+            {{ total_qty }}
         </div>
 
-        <div class="info-box">
-            <h3>Last Updated</h3>
-            <p>{{ last_updated }}</p>
+        <div class="status-badge">
+            {{ stock_status }}
         </div>
 
     </div>
 
-    <div class="info-box">
+    <div class="details-card">
+
+        <div class="detail-row">
+            <span>Item Number</span>
+            <strong>{{ item_number }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Last Updated</span>
+            <strong>{{ last_updated }}</strong>
+        </div>
+
+    </div>
+
+    <div class="description-card">
+
         <h3>Description</h3>
-        <p>{{ description }}</p>
+
+        <p>
+            {{ description }}
+        </p>
+
     </div>
 
-    <h3 class="table-title">
-        Lot Details
-    </h3>
+    <div class="table-card">
 
-    <table>
+        <h3>Lot Details</h3>
 
-        <thead>
-            <tr>
-                <th>Lot Number</th>
-                <th>Quantity</th>
-                <th>Expiry Date</th>
-            </tr>
-        </thead>
+        <table>
 
-        <tbody>
+            <thead>
+                <tr>
+                    <th>Lot Number</th>
+                    <th>Quantity</th>
+                    <th>Expiry Date</th>
+                </tr>
+            </thead>
 
-        {% for lot in lots %}
-            <tr>
-                <td>{{ lot.lot }}</td>
-                <td>{{ lot.qty }}</td>
-                <td>{{ lot.expiry }}</td>
-            </tr>
-        {% endfor %}
+            <tbody>
 
-        </tbody>
+            {% for lot in lots %}
+                <tr>
+                    <td>{{ lot.lot }}</td>
+                    <td>{{ lot.qty }}</td>
+                    <td>{{ lot.expiry }}</td>
+                </tr>
+            {% endfor %}
 
-    </table>
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 

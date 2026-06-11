@@ -16,41 +16,63 @@
 
     <header class="header">
 
-    <img src="{{ url_for('static', filename='logo.avif') }}"
-         class="logo">
+        <img src="{{ url_for('static', filename='logo.avif') }}"
+             class="logo">
 
-    <div class="brand-right">
-        <h1>Aster Stock Scanner</h1>
-        <p>Inventory Lookup System</p>
-    </div>
+        <div class="brand">
+            <h1>Aster Stock Scanner</h1>
+            <p>Inventory Lookup System</p>
+        </div>
 
-</header>
+    </header>
 
-    <div class="card">
+    <main class="hero">
 
-        <h2>Search Inventory</h2>
+        <div class="search-card">
 
-        <form action="/search">
+            <div class="section-title">
+                <span>Inventory Search</span>
+            </div>
 
-            <input
-                type="text"
-                name="item"
-                placeholder="Enter or Scan Item Number"
-                required>
+            <form action="/search">
 
-            <button type="submit">
-                Search Item
-            </button>
+                <input
+                    type="text"
+                    name="item"
+                    placeholder="Enter or scan item number..."
+                    autocomplete="off"
+                    required>
 
-        </form>
+                <div class="button-row">
 
-        <div class="divider"></div>
+                    <button type="submit" class="search-btn">
+                        Search
+                    </button>
 
-        <a href="/scanner" class="scanner-btn">
-            📷 Scan QR Code
-        </a>
+                    <a href="/scanner" class="scanner-btn">
+                        Scan QR
+                    </a>
 
-    </div>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>Quick Access</h3>
+
+            <ul>
+                <li>Search inventory by item number</li>
+                <li>Scan QR codes instantly</li>
+                <li>View stock availability</li>
+                <li>Check lot expiry information</li>
+            </ul>
+
+        </div>
+
+    </main>
 
 </div>
 

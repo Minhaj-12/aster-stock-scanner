@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,19 +31,23 @@
 
 </header>
 
-<div class="card not-found">
+<div class="error-card">
 
-    <div class="error-icon">❌</div>
+    <div class="error-icon">
+        ⚠️
+    </div>
 
-    <h2>Item Not Found</h2>
+    <h2>
+        Item Not Found
+    </h2>
 
     <p>
-        Item <strong>{{ item_number }}</strong>
-        does not exist in inventory.
+        No inventory record was found for
+        <strong>{{ item_number }}</strong>.
     </p>
 
-    <a href="/" class="back-btn">
-        Return to Search
+    <a href="/" class="back-link">
+        ← Return to Search
     </a>
 
 </div>
